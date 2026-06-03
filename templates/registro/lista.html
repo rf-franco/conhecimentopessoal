@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+{% block title %}Registros{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title"><span class="accent">//</span> Registros</h1>
+  <a href="{{ url_for('registro_novo') }}" class="btn-primary-neon">
+    <i class="bi bi-plus-lg"></i> Novo Registro
+  </a>
+</div>
+
+<!-- Filtros -->
+<form method="get" class="filters-bar">
+  <div class="flex-grow-1" style="min-width:200px">
+    <label class="form-label">Buscar</label>
+    <input type="text" name="q" class="form-control" placeholder="Título, conteúdo, tags…" value="{{ q }}">
+  </div>
+  <div style="min-width:160px">
+    <label class="form-label">Categoria</label>
+    <select name="categoria" class="form-select">
+      <option value="">Todas</option>
+      {% for cat in categorias %}
+      <option value="{{ cat.id }}" {% if cat_id == cat.id|string %}selected{% endif %}>
+        {{ cat.nome }}
+      </option>
+      {% endfor %}
+    </select>
+  </div>
+  <div style="min-width:150px">
+    <label class="form-label">Tipo</label>
+    <select name="tipo" class="form-select">
+      <option value="">Todos</option>
+      {% for t in tipos %}
+      <option value="{{ t }}" {% if tipo == t %}selected{% endif %}>{{ t|capitalize }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="d-flex align-items-end gap-2">
+    <button type="submit" class="btn-primary-neon"><i class="bi bi-search"></i> Filtrar</button>
+    {% if q or cat_id or tipo %}
+    <a href="{{ url_for('registros_lista') }}" class="btn-ghost"><i class="bi bi-x-lg"></i></a>
+    {% endif %}
+  </div>
+</form>
+
+<!-- Tabela -->
+<div class="panel" style="padding:0;overflow:hidden">
+  {% if paginacao.items %}
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Título</th>
+        <th>Categoria</th>
+        <th>Tipo</th>
+        <th>Tags</th>
+        <th>Data</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in paginacao.items %}
+      <tr>
+        <td>
+          <a href="{{ url_for('registro_detalhe', id=r.id) }}">{{ r.titulo }}</a>
+          {% if r.privado %}<span class="private-badge ms-1"><i class="bi bi-lock-fill"></i></span>{% endif %}
+        </td>
+        <td>
+          <span style="color:{{ r.categoria.cor }};font-size:0.85rem;font-weight:600">
+            <i class="bi {{ r.categoria.icone }}"></i> {{ r.categoria.nome }}
+          </span>
+        </td>
+        <td><span class="tipo-badge {{ r.tipo }}">{{ r.tipo }}</span></td>
+        <td>
+          {% for tag in r.tags_list() %}
+          <span class="tag-badge">{{ tag }}</span>
+          {% endfor %}
+        </td>
+        <td style="font-family:var(--font-mono);font-size:0.8rem;color:var(--muted);white-space:nowrap">
+          {{ r.created_at.strftime('%d/%m/%Y') }}
+        </td>
+        <td style="white-space:nowrap">
+          <a href="{{ url_for('registro_editar', id=r.id) }}" class="btn-ghost" style="padding:0.3rem 0.6rem;font-size:0.8rem">
+            <i class="bi bi-pencil"></i>
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <!-- Paginação -->
+  {% if paginacao.pages > 1 %}
+  <div class="d-flex justify-content-center py-3">
+    <nav>
+      <ul class="pagination pagination-sm mb-0">
+        <li class="page-item {% if not paginacao.has_prev %}disabled{% endif %}">
+          <a class="page-link" href="{{ url_for('registros_lista', page=paginacao.prev_num, q=q, categoria=cat_id, tipo=tipo) }}">
+            <i class="bi bi-chevron-left"></i>
+          </a>
+        </li>
+        {% for p in paginacao.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+          {% if p %}
+          <li class="page-item {% if p == paginacao.page %}active{% endif %}">
+            <a class="page-link" href="{{ url_for('registros_lista', page=p, q=q, categoria=cat_id, tipo=tipo) }}">{{ p }}</a>
+          </li>
+          {% else %}
+          <li class="page-item disabled"><span class="page-link">…</span></li>
+          {% endif %}
+        {% endfor %}
+        <li class="page-item {% if not paginacao.has_next %}disabled{% endif %}">
+          <a class="page-link" href="{{ url_for('registros_lista', page=paginacao.next_num, q=q, categoria=cat_id, tipo=tipo) }}">
+            <i class="bi bi-chevron-right"></i>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+  {% endif %}
+
+  {% else %}
+  <div class="p-4 text-center text-muted-neon" style="font-size:0.9rem">
+    <i class="bi bi-journal-x" style="font-size:2rem;display:block;margin-bottom:0.5rem"></i>
+    Nenhum registro encontrado.
+    {% if not q and not cat_id and not tipo %}
+    <a href="{{ url_for('registro_novo') }}" style="color:var(--accent1)">Crie o primeiro!</a>
+    {% endif %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

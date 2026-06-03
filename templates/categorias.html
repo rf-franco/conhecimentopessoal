@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% block title %}Categorias{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title"><span class="accent">//</span> Categorias</h1>
+</div>
+
+<div class="row g-3">
+  <!-- Lista -->
+  <div class="col-12 col-lg-8">
+    <div class="panel" style="padding:0;overflow:hidden">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Categoria</th>
+            <th>Ícone</th>
+            <th>Registros</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for cat in categorias %}
+          <tr>
+            <td>
+              <span style="color:{{ cat.cor }};font-weight:600">
+                <i class="bi {{ cat.icone }}"></i> {{ cat.nome }}
+              </span>
+            </td>
+            <td>
+              <code style="font-size:0.78rem;color:var(--muted)">{{ cat.icone }}</code>
+            </td>
+            <td>
+              <a href="{{ url_for('registros_lista', categoria=cat.id) }}"
+                 style="font-family:var(--font-mono);color:var(--accent1)">
+                {{ cat.registros|length }}
+              </a>
+            </td>
+            <td>
+              {% if not cat.registros %}
+              <form method="post" action="{{ url_for('categoria_delete', id=cat.id) }}"
+                    onsubmit="return confirm('Excluir categoria {{ cat.nome }}?')">
+                <button type="submit" class="btn-danger-neon" style="padding:0.25rem 0.6rem;font-size:0.8rem">
+                  <i class="bi bi-trash3"></i>
+                </button>
+              </form>
+              {% else %}
+              <span style="font-size:0.75rem;color:var(--muted)">em uso</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Nova categoria -->
+  <div class="col-12 col-lg-4">
+    <div class="panel">
+      <div class="panel-title"><i class="bi bi-plus-circle"></i> Nova Categoria</div>
+      <form method="post">
+        <div class="mb-3">
+          <label class="form-label">Nome *</label>
+          <input type="text" name="nome" class="form-control" placeholder="Ex: Docker" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Cor</label>
+          <div class="d-flex gap-2 align-items-center">
+            <input type="color" name="cor" value="#00c8ff" class="form-control" style="width:3rem;height:2.5rem;padding:0.15rem">
+            <span style="font-size:0.8rem;color:var(--muted)">Escolha uma cor</span>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Ícone Bootstrap Icons</label>
+          <input type="text" name="icone" class="form-control" placeholder="bi-hdd-rack" value="bi-journal">
+          <div style="font-size:0.75rem;color:var(--muted);margin-top:0.3rem">
+            Veja em <a href="https://icons.getbootstrap.com" target="_blank" style="color:var(--accent1)">icons.getbootstrap.com</a>
+          </div>
+        </div>
+        <button type="submit" class="btn-success-neon w-100">
+          <i class="bi bi-plus-lg"></i> Criar Categoria
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

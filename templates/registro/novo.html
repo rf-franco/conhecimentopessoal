@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Novo Registro{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title"><span class="accent">//</span> Novo Registro</h1>
+  <a href="{{ url_for('registros_lista') }}" class="btn-ghost">
+    <i class="bi bi-arrow-left"></i> Voltar
+  </a>
+</div>
+
+<div class="panel">
+  <form method="post">
+    {% include 'registro/_form.html' %}
+    <hr class="divider">
+    <div class="d-flex gap-2">
+      <button type="submit" class="btn-success-neon">
+        <i class="bi bi-floppy"></i> Salvar Registro
+      </button>
+      <a href="{{ url_for('registros_lista') }}" class="btn-ghost">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

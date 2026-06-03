@@ -1,0 +1,60 @@
+<!-- shared form partial for novo / editar -->
+<div class="row g-3">
+  <div class="col-12">
+    <label class="form-label">Título *</label>
+    <input type="text" name="titulo" class="form-control"
+           placeholder="Ex: MTU Black Hole CTBC — solução"
+           value="{{ r.titulo if r else '' }}" required>
+  </div>
+
+  <div class="col-12 col-sm-6">
+    <label class="form-label">Categoria *</label>
+    <select name="categoria_id" class="form-select" required>
+      {% for cat in categorias %}
+      <option value="{{ cat.id }}"
+        {% if r and r.categoria_id == cat.id %}selected{% elif loop.first and not r %}selected{% endif %}>
+        {{ cat.nome }}
+      </option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="col-12 col-sm-6">
+    <label class="form-label">Tipo *</label>
+    <select name="tipo" class="form-select">
+      {% for t in tipos %}
+      <option value="{{ t }}" {% if r and r.tipo == t %}selected{% endif %}>{{ t|capitalize }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="col-12">
+    <label class="form-label">Tags</label>
+    <input type="text" name="tags" class="form-control"
+           placeholder="Separe por vírgula: mtu, bgp, ctbc, juniper"
+           value="{{ r.tags if r and r.tags else '' }}">
+  </div>
+
+  <div class="col-12">
+    <label class="form-label">Conteúdo — contexto, detalhes, o que aconteceu</label>
+    <textarea name="conteudo" class="form-control" rows="6"
+              placeholder="Descreva o contexto, sintomas, equipamentos envolvidos…">{{ r.conteudo if r and r.conteudo else '' }}</textarea>
+  </div>
+
+  <div class="col-12">
+    <label class="form-label">Solução / Resultado — o que resolveu, comando que funcionou</label>
+    <textarea name="solucao" class="form-control" rows="5"
+              placeholder="Descreva a solução, comandos aplicados, resultado final…">{{ r.solucao if r and r.solucao else '' }}</textarea>
+  </div>
+
+  <div class="col-12">
+    <div class="form-check">
+      <input class="form-check-input" type="checkbox" name="privado" id="privado"
+             {% if r and r.privado %}checked{% endif %}>
+      <label class="form-check-label" for="privado" style="color:var(--muted);font-size:0.9rem">
+        <i class="bi bi-lock-fill text-warn me-1"></i>
+        <strong style="color:var(--warn)">Privado</strong> — não enviar ao Gemini
+      </label>
+    </div>
+  </div>
+</div>

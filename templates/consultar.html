@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block title %}Consulta IA{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title"><span class="accent">//</span> Consulta IA <span style="color:var(--accent2);font-size:1rem">Gemini</span></h1>
+</div>
+
+<div class="row g-3">
+  <div class="col-12 col-lg-8">
+    <div class="panel">
+      <form method="post" id="form-consulta">
+        <div class="mb-3">
+          <label class="form-label"><i class="bi bi-chat-dots me-1"></i>Sua pergunta</label>
+          <textarea name="pergunta" id="pergunta" class="form-control" rows="4"
+                    placeholder="Ex: Como resolvi o problema de MTU com a CTBC?"
+                    required>{{ pergunta }}</textarea>
+        </div>
+        <div class="d-flex gap-2 align-items-center">
+          <button type="submit" class="btn-primary-neon">
+            <i class="bi bi-robot"></i> Consultar
+          </button>
+          <span style="font-size:0.78rem;color:var(--muted)">
+            <i class="bi bi-lock me-1"></i>Registros privados não são enviados
+          </span>
+        </div>
+      </form>
+
+      {% if resposta %}
+      <hr class="divider">
+      <div class="panel-title"><i class="bi bi-stars"></i> Resposta</div>
+      <div class="ai-answer">{{ resposta }}</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Exemplos -->
+  <div class="col-12 col-lg-4">
+    <div class="panel">
+      <div class="panel-title"><i class="bi bi-lightbulb"></i> Exemplos</div>
+      <div class="example-questions">
+        <button type="button" class="example-btn">
+          Como resolvi o problema de MTU que tive com a CTBC?
+        </button>
+        <button type="button" class="example-btn">
+          Quais comandos uso para verificar sessões BGP no Juniper?
+        </button>
+        <button type="button" class="example-btn">
+          O que aprendi sobre Zabbix esta semana?
+        </button>
+        <button type="button" class="example-btn">
+          Qual foi o procedimento para recuperar o RAID no PowerEdge?
+        </button>
+        <button type="button" class="example-btn">
+          Quais foram os problemas de conectividade resolvidos no último mês?
+        </button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title"><i class="bi bi-info-circle"></i> Como funciona</div>
+      <p style="font-size:0.85rem;color:var(--muted);line-height:1.6;margin:0">
+        Seus registros não-privados são enviados como contexto ao
+        <strong style="color:var(--accent1)">Gemini 2.5 Flash</strong>.
+        Faça perguntas em linguagem natural e o modelo responde
+        baseando-se no seu próprio conhecimento registrado.
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.querySelectorAll('.example-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.getElementById('pergunta').value = btn.textContent.trim();
+    document.getElementById('pergunta').focus();
+  });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Editar — {{ r.titulo }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title"><span class="accent">//</span> Editar Registro</h1>
+  <a href="{{ url_for('registro_detalhe', id=r.id) }}" class="btn-ghost">
+    <i class="bi bi-arrow-left"></i> Voltar
+  </a>
+</div>
+
+<div class="panel">
+  <form method="post">
+    {% include 'registro/_form.html' %}
+    <hr class="divider">
+    <div class="d-flex gap-2">
+      <button type="submit" class="btn-success-neon">
+        <i class="bi bi-floppy"></i> Salvar Alterações
+      </button>
+      <a href="{{ url_for('registro_detalhe', id=r.id) }}" class="btn-ghost">Cancelar</a>
+
+      <form method="post" action="{{ url_for('registro_delete', id=r.id) }}"
+            onsubmit="return confirm('Confirmar exclusão?')"
+            class="ms-auto">
+        <button type="submit" class="btn-danger-neon">
+          <i class="bi bi-trash3"></i> Excluir
+        </button>
+      </form>
+    </div>
+  </form>
+</div>
+{% endblock %}
